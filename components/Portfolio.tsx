@@ -195,6 +195,30 @@ function PortfolioCard({ project }: { project: PortfolioItem }) {
           <h3 className="text-base font-bold text-gray-900 mb-1">{project.title}</h3>
           <p className="text-sm text-gray-500 leading-relaxed flex-1">{project.description}</p>
 
+        {project.product && (
+          <div className="mt-4 p-3 bg-gray-50 border border-gray-100 rounded-xl">
+            {project.product.note && (
+              <p className="text-xs font-semibold text-orange-500 uppercase tracking-wide mb-1">
+                {project.product.note}
+              </p>
+            )}
+            <p className="text-sm text-gray-700 font-medium leading-snug">
+              {project.product.name}
+            </p>
+            <a
+              href={project.product.url}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              className="inline-flex items-center gap-1 mt-2 text-sm font-semibold text-orange-500 hover:text-orange-600 transition-colors"
+            >
+              View on Amazon ↗
+            </a>
+            <p className="text-[11px] text-gray-400 mt-2">
+              Affiliate link. I may earn a small commission at no extra cost to you.
+            </p>
+          </div>
+        )}
+
           {project.link && (
             <a
               href={project.link}
